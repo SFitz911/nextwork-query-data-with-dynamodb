@@ -1,0 +1,113 @@
+=== REAL AWS RUN: nextwork-query-data-with-dynamodb  2026-12-02 20:06 CST  region us-east-1 ===
+AMI (AL2023 latest via SSM): ami-000d209a4fc9822c4
+$ terraform init -input=false -no-color
+Initializing the backend...
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "~> 5.70"...
+- Finding hashicorp/random versions matching "~> 3.6"...
+- Finding hashicorp/archive versions matching "~> 2.6"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+- Installing hashicorp/random v3.9.1...
+- Installed hashicorp/random v3.9.1 (signed by HashiCorp)
+- Installing hashicorp/archive v2.8.1...
+- Installed hashicorp/archive v2.8.1 (signed by HashiCorp)
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+Terraform has been successfully initialized!
+$ terraform apply -auto-approve -input=false -no-color -var project_tag=nextwork-query-data-with-dynamodb
+aws_dynamodb_table.post: Creating...
+aws_dynamodb_table.forum: Creating...
+aws_dynamodb_table.content_catalog: Creating...
+aws_dynamodb_table.comment: Creating...
+aws_dynamodb_table.post: Creation complete after 9s [id=Post]
+aws_dynamodb_table.forum: Creation complete after 13s [id=Forum]
+aws_dynamodb_table.content_catalog: Creation complete after 13s [id=ContentCatalog]
+aws_dynamodb_table.comment: Creation complete after 23s [id=Comment]
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+Outputs:
+tables = [
+  "ContentCatalog",
+  "Forum",
+  "Post",
+  "Comment",
+]
+$ terraform output -no-color
+tables = [
+  "ContentCatalog",
+  "Forum",
+  "Post",
+  "Comment",
+]
+$ python3 checks.py
+PASS: batch-write loaded all 4 tables ({'Comment': 3, 'ContentCatalog': 5, 'Forum': 2, 'Post': 3})
+PASS: Comment scan returns 3 items
+PASS: ContentCatalog scan returns 5 items
+PASS: Forum scan returns 2 items
+PASS: Post scan returns 3 items
+PASS: item edit persisted (flexible schema: new attribute added)
+PASS: GetItem with projection returns only requested attributes (['ContentType', 'Services', 'Title'])
+PASS: Query by partition key returns the 2 comments in sort order
+PASS: GSI query with sort-key condition
+PASS: Query + FilterExpression (Views >= 100)
+PASS: transaction wrote comment AND incremented Forum.Messages
+PASS: failed condition cancels the WHOLE transaction (no orphan comment)
+ALL 12 CHECKS PASSED
+$ ./real-extra.sh
+{
+    "UnprocessedItems": {}
+}
+{
+    "UnprocessedItems": {}
+}
+{
+    "UnprocessedItems": {}
+}
+{
+    "UnprocessedItems": {}
+}
+{
+    "Item": {
+        "Title": {
+            "S": "Build a Virtual Private Cloud"
+        "Price": {
+            "N": "0"
+        "ContentType": {
+            "S": "Project"
+        "Services": {
+            "SS": [
+                "Amazon VPC"
+        "Published": {
+            "BOOL": true
+        "Id": {
+            "N": "1"
+        "Difficulty": {
+            "S": "Easy peasy"
+}
+--- item counts per table
+ContentCatalog: 5 items
+Forum: 2 items
+Post: 3 items
+Comment: 4 items
+--- query: all comments on one post (partition-key query)
+2026-11-20T10:05:00Z	Query when you know the partition key.	User B
+2026-11-20T11:00:00Z	Scan reads the whole table, avoid it.	User C
+=== checks finished 20:07 CST ===
+=== TEARDOWN 2026-12-02 20:07 CST ===
+$ terraform destroy -auto-approve -input=false -no-color -var project_tag=nextwork-query-data-with-dynamodb
+aws_dynamodb_table.content_catalog: Destroying... [id=ContentCatalog]
+aws_dynamodb_table.post: Destroying... [id=Post]
+aws_dynamodb_table.comment: Destroying... [id=Comment]
+aws_dynamodb_table.forum: Destroying... [id=Forum]
+aws_dynamodb_table.comment: Destruction complete after 6s
+aws_dynamodb_table.forum: Destruction complete after 6s
+aws_dynamodb_table.content_catalog: Destruction complete after 6s
+aws_dynamodb_table.post: Destruction complete after 50s
+Destroy complete! Resources: 4 destroyed.
+$ terraform state list   (should be empty)
+$ aws resourcegroupstaggingapi get-resources --tag-filters Key=Project,Values=nextwork-query-data-with-dynamodb
+(the tagging API can still list just-terminated instances/volumes for a while; direct checks below are authoritative)
+$ live EC2 instances / volumes / VPCs tagged Project=nextwork-query-data-with-dynamodb (should be empty)
+=== teardown verified 20:08 CST ===

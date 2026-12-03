@@ -1,0 +1,5 @@
+{"Comment": [
+ {"PutRequest": {"Item": {"Id": {"S": "AWS#How do I query DynamoDB?"}, "CommentDateTime": {"S": "2026-11-20T10:05:00Z"}, "Comment": {"S": "Query when you know the partition key."}, "PostedBy": {"S": "User B"}}}},
+ {"PutRequest": {"Item": {"Id": {"S": "AWS#How do I query DynamoDB?"}, "CommentDateTime": {"S": "2026-11-20T11:00:00Z"}, "Comment": {"S": "Scan reads the whole table, avoid it."}, "PostedBy": {"S": "User C"}}}},
+ {"PutRequest": {"Item": {"Id": {"S": "AWS#VPC peering tips"}, "CommentDateTime": {"S": "2026-11-21T09:45:00Z"}, "Comment": {"S": "And security groups."}, "PostedBy": {"S": "User B"}}}}
+]}

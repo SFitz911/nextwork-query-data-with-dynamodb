@@ -1,0 +1,7 @@
+{"ContentCatalog": [
+ {"PutRequest": {"Item": {"Id": {"N": "1"}, "Title": {"S": "Build a Virtual Private Cloud"}, "ContentType": {"S": "Project"}, "Difficulty": {"S": "Easy peasy"}, "Price": {"N": "0"}, "Services": {"SS": ["Amazon VPC"]}, "Published": {"BOOL": true}}}},
+ {"PutRequest": {"Item": {"Id": {"N": "2"}, "Title": {"S": "Load Data into DynamoDB"}, "ContentType": {"S": "Project"}, "Difficulty": {"S": "Easy peasy"}, "Price": {"N": "0"}, "Services": {"SS": ["Amazon DynamoDB", "AWS CloudShell"]}, "Published": {"BOOL": true}}}},
+ {"PutRequest": {"Item": {"Id": {"N": "3"}, "Title": {"S": "Query Data with DynamoDB"}, "ContentType": {"S": "Project"}, "Difficulty": {"S": "Mildly spicy"}, "Price": {"N": "0"}, "Services": {"SS": ["Amazon DynamoDB"]}, "Published": {"BOOL": true}}}},
+ {"PutRequest": {"Item": {"Id": {"N": "201"}, "Title": {"S": "Intro to the AWS Cloud"}, "ContentType": {"S": "Video"}, "Length": {"N": "12"}, "Published": {"BOOL": true}}}},
+ {"PutRequest": {"Item": {"Id": {"N": "202"}, "Title": {"S": "DynamoDB in 10 minutes"}, "ContentType": {"S": "Video"}, "Length": {"N": "10"}, "Published": {"BOOL": false}}}}
+]}

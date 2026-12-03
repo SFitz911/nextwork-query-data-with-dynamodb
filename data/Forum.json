@@ -1,0 +1,4 @@
+{"Forum": [
+ {"PutRequest": {"Item": {"Name": {"S": "AWS"}, "Category": {"S": "Amazon Web Services"}, "Threads": {"N": "2"}, "Messages": {"N": "4"}, "Views": {"N": "1000"}}}},
+ {"PutRequest": {"Item": {"Name": {"S": "Events"}, "Category": {"S": "Community Events"}, "Threads": {"N": "1"}, "Messages": {"N": "1"}, "Views": {"N": "50"}}}}
+]}

@@ -1,0 +1,26 @@
+$ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
+
+Success! The configuration is valid.
+
+Apply complete! Resources: 4 added, 0 changed, 0 destroyed.
+tables = [
+  "ContentCatalog",
+  "Forum",
+  "Post",
+  "Comment",
+]
+PASS: batch-write loaded all 4 tables ({'Comment': 3, 'ContentCatalog': 5, 'Forum': 2, 'Post': 3})
+PASS: Comment scan returns 3 items
+PASS: ContentCatalog scan returns 5 items
+PASS: Forum scan returns 2 items
+PASS: Post scan returns 3 items
+PASS: item edit persisted (flexible schema: new attribute added)
+PASS: GetItem with projection returns only requested attributes (['ContentType', 'Services', 'Title'])
+PASS: Query by partition key returns the 2 comments in sort order
+PASS: GSI query with sort-key condition
+PASS: Query + FilterExpression (Views >= 100)
+PASS: transaction wrote comment AND incremented Forum.Messages
+PASS: failed condition cancels the WHOLE transaction (no orphan comment)
+ALL 12 CHECKS PASSED
+
+[exit code 0]

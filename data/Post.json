@@ -1,0 +1,5 @@
+{"Post": [
+ {"PutRequest": {"Item": {"ForumName": {"S": "AWS"}, "Subject": {"S": "How do I query DynamoDB?"}, "Message": {"S": "Is query or scan better?"}, "LastPostedBy": {"S": "User A"}, "LastPostedDateTime": {"S": "2026-11-20T10:00:00Z"}, "Views": {"N": "120"}, "Replies": {"N": "2"}}}},
+ {"PutRequest": {"Item": {"ForumName": {"S": "AWS"}, "Subject": {"S": "VPC peering tips"}, "Message": {"S": "Remember the route tables!"}, "LastPostedBy": {"S": "User B"}, "LastPostedDateTime": {"S": "2026-11-21T09:30:00Z"}, "Views": {"N": "80"}, "Replies": {"N": "1"}}}},
+ {"PutRequest": {"Item": {"ForumName": {"S": "Events"}, "Subject": {"S": "Build & Brew meetup"}, "Message": {"S": "Who is coming?"}, "LastPostedBy": {"S": "User C"}, "LastPostedDateTime": {"S": "2026-11-22T18:00:00Z"}, "Views": {"N": "30"}, "Replies": {"N": "0"}}}}
+]}
